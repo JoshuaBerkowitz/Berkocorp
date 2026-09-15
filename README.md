@@ -1,8 +1,8 @@
-# Berkocorp static website — v3.0
+# Berkocorp static website — v4.4
 
 This repository contains a completely static version of the Berkocorp website. It uses plain HTML, CSS, and JavaScript and does not require Node.js, npm, React, Vite, a database, or a server-side API.
 
-Version 3.0 introduces the Berkocorp Horizon identity: a new architectural B mark, editorial wordmark, evergreen/copper/ivory palette, production logo lockups, favicon, social source, design tokens, and a compact brand guide. The underlying editorial investment-memo site structure and portfolio data remain intact.
+Version 4.4 refines the Berkocorp Horizon design with a more compact opening, a visible rocket trajectory, clearer portfolio cards with search, and tighter podcast cards. The original palette, wording, 76 investment records, and floating LP-isms are preserved. The trajectory note sits below the chart, and the vintage note sits above the 1950s card.
 
 ## Project structure
 

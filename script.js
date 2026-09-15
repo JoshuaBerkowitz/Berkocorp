@@ -554,6 +554,7 @@ const kindMap = {
 const state = {
   kind: "all",
   label: "all",
+  query: "",
   fundsExpanded: false,
 };
 
@@ -566,7 +567,8 @@ const heroChartRoot = document.querySelector(".moonshot-chart");
 const heroChartPath = document.querySelector(".chart-trajectory");
 const heroChartRocket = document.querySelector(".chart-rocket");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const FUNDS_PAGE_SIZE = 9;
+const FUNDS_PAGE_SIZE = 12;
+let motionPaused = false;
 
 document.body.classList.add("js-enabled");
 
@@ -760,6 +762,8 @@ function cardNode(item, index) {
   if (logoLink) {
     logoLink.href = item.url;
     logoLink.setAttribute("aria-label", `${item.name} logo (opens in a new tab)`);
+    logoLink.setAttribute("tabindex", "-1");
+    logoLink.setAttribute("aria-hidden", "true");
   }
 
   title.textContent = item.name;
@@ -767,6 +771,8 @@ function cardNode(item, index) {
   title.setAttribute("aria-label", `${item.name} (opens in a new tab)`);
   arrow.href = item.url;
   arrow.setAttribute("aria-label", `Visit ${item.name} (opens in a new tab)`);
+  arrow.setAttribute("tabindex", "-1");
+  arrow.setAttribute("aria-hidden", "true");
   root.classList.toggle("has-wordmark-logo", item.logoMode === "wordmark");
 
   kindTag.textContent = kindMap[item.kind];
@@ -823,7 +829,8 @@ function render() {
   const filtered = investments.filter((item) => {
     const kindMatches = state.kind === "all" || item.kind === state.kind;
     const labelMatches = state.label === "all" || item.label === state.label;
-    return kindMatches && labelMatches;
+    const searchMatches = item.name.toLocaleLowerCase().includes(state.query);
+    return kindMatches && labelMatches && searchMatches;
   });
 
   const combined = filtered.sort((left, right) => left.name.localeCompare(right.name, undefined, { sensitivity: "base" }));
@@ -832,10 +839,10 @@ function render() {
   visibleItems.forEach((item, index) => fundGrid.appendChild(cardNode(item, index)));
 
   if (!combined.length) {
-    fundGrid.innerHTML = '<p class="empty-message">No portfolio entries match this filter.</p>';
+    fundGrid.innerHTML = '<p class="empty-message">No investments match. Try another name or adjust the filters.</p>';
   }
 
-  fundCount.textContent = `${combined.length} Item${combined.length === 1 ? "" : "s"}`;
+  fundCount.textContent = `${combined.length} investment${combined.length === 1 ? "" : "s"}`;
 
   if (fundShowMoreButton) {
     if (combined.length <= FUNDS_PAGE_SIZE) {
@@ -843,9 +850,8 @@ function render() {
       fundShowMoreButton.hidden = true;
       fundShowMoreButton.setAttribute("aria-expanded", "false");
     } else {
-      const hiddenCount = Math.max(combined.length - FUNDS_PAGE_SIZE, 0);
       fundShowMoreButton.hidden = false;
-      fundShowMoreButton.textContent = state.fundsExpanded ? "Show less" : `Show more (${hiddenCount})`;
+      fundShowMoreButton.textContent = state.fundsExpanded ? "Show fewer investments ↑" : `View all ${combined.length} investments ↓`;
       fundShowMoreButton.setAttribute("aria-expanded", state.fundsExpanded ? "true" : "false");
     }
   }
@@ -854,8 +860,8 @@ function render() {
 }
 
 function wireFilters() {
-  const kindButtons = document.querySelectorAll("[data-kind]");
-  const labelButtons = document.querySelectorAll("[data-label]");
+  const kindButtons = document.querySelectorAll("button[data-kind]");
+  const labelButtons = document.querySelectorAll("button[data-label]");
 
   function setActiveButton(buttons, activeButton) {
     buttons.forEach((candidate) => {
@@ -942,8 +948,10 @@ function wireShowMore() {
   }
 
   fundShowMoreButton.addEventListener("click", () => {
+    const wasExpanded = state.fundsExpanded;
     state.fundsExpanded = !state.fundsExpanded;
     render();
+    if (wasExpanded) document.getElementById("portfolio").scrollIntoView({ behavior: "instant" });
   });
 }
 
@@ -974,7 +982,7 @@ function wireScrollMotion() {
 
   function update() {
     ticking = false;
-    paintChartForScroll(window.scrollY || window.pageYOffset || 0);
+    if (!motionPaused) paintChartForScroll(window.scrollY || window.pageYOffset || 0);
   }
 
   function queueUpdate() {
@@ -1059,6 +1067,21 @@ function wirePageChrome() {
   window.addEventListener("resize", queuePaint);
   paintPageChrome();
 }
+
+document.getElementById("portfolio-search").addEventListener("input", (event) => {
+  state.query = event.target.value.trim().toLocaleLowerCase();
+  state.fundsExpanded = false;
+  render();
+});
+
+const motionToggle = document.querySelector(".motion-toggle");
+motionToggle.addEventListener("click", () => {
+  motionPaused = !motionPaused;
+  document.body.classList.toggle("motion-paused", motionPaused);
+  motionToggle.setAttribute("aria-pressed", String(motionPaused));
+  motionToggle.innerHTML = motionPaused ? 'Resume motion <span aria-hidden="true">▷</span>' : 'Pause motion <span aria-hidden="true">Ⅱ</span>';
+  if (!motionPaused) window.dispatchEvent(new Event("scroll"));
+});
 
 wireFilters();
 wireShowMore();
