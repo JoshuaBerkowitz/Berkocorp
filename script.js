@@ -174,6 +174,12 @@ const investments = [
     label: "venture-capital",
   },
   {
+    name: "Formation",
+    url: "https://www.formationvc.com/",
+    kind: "fund",
+    label: "venture-capital",
+  },
+  {
     name: "FPV",
     url: "https://fpvventures.com/",
     kind: "fund",
@@ -373,6 +379,12 @@ const investments = [
     label: "venture-capital",
   },
   {
+    name: "Mantle",
+    url: "https://withmantle.com/",
+    kind: "direct",
+    label: "venture-capital",
+  },
+  {
     name: "Owner",
     url: "https://www.owner.com/",
     kind: "direct",
@@ -387,6 +399,12 @@ const investments = [
   {
     name: "Rivet Tax",
     url: "https://www.rivet.tax/",
+    kind: "direct",
+    label: "venture-capital",
+  },
+  {
+    name: "SendCutSend",
+    url: "https://sendcutsend.com/",
     kind: "direct",
     label: "venture-capital",
   },
@@ -489,6 +507,7 @@ const localLogoMap = {
   FPV: "./assets/images/portfolio/fpv-4b81d7a172c1.webp",
   Foothill: "./assets/images/portfolio/foothill-180223578846.png",
   "Ford Street": "./assets/images/portfolio/ford-street-ee89aa46c5d0.png",
+  Formation: "./assets/images/portfolio/formation.jpg",
   Framework: "./assets/images/portfolio/framework-9d6f83e89edf.svg",
   Fuse: "./assets/images/portfolio/fuse-38442c9432a6.svg",
   Garage: "./assets/images/portfolio/garage-22ebe308c340.png",
@@ -508,6 +527,7 @@ const localLogoMap = {
   Legate: "./assets/images/portfolio/legate-a8e97782012d.webp",
   Leo: "./assets/images/portfolio/leo-9fb8a84cfdad.webp",
   "Liquid 2": "./assets/images/portfolio/liquid-2-0f8f36cc8659.svg",
+  Mantle: "./assets/images/portfolio/mantle.png",
   "New Form": "./assets/images/portfolio/new-form-60ffbdf1ab99.png",
   Night: "./assets/images/portfolio/night-capital.svg",
   Northside: "./assets/images/portfolio/northside-91d482b1f562.png",
@@ -520,6 +540,7 @@ const localLogoMap = {
   "Rivet Tax": "./assets/images/portfolio/rivet-tax-1847f9becc39.png",
   Road: "./assets/images/portfolio/road-capital-management-evergreen.png",
   "Selva Ventures": "./assets/images/portfolio/selva-ventures-official.png",
+  SendCutSend: "./assets/images/portfolio/sendcutsend.png",
   Shore: "./assets/images/portfolio/shore-c4cb90888828.png",
   Skyryse: "./assets/images/portfolio/skyryse-617057dcca25.png",
   "Ambition Capital": "./assets/images/portfolio/ambition-capital.svg",
